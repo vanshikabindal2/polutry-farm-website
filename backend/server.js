@@ -22,9 +22,12 @@ const isAllowedOrigin = (origin) => {
 
   try {
     const { hostname, protocol } = new URL(origin);
+    const isProjectPreview =
+      hostname.startsWith("frontend-zdye-") || hostname.startsWith("admin-");
+
     return (
       protocol === "https:" &&
-      hostname.startsWith("frontend-zdye-") &&
+      isProjectPreview &&
       hostname.endsWith("-vanshikabindal2s-projects.vercel.app")
     );
   } catch {
