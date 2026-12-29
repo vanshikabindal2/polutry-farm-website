@@ -1,39 +1,66 @@
+
 require("dotenv").config();
 
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 const galleryRoutes = require("./routes/galleryRoutes");
+
 const app = express();
+
+// CORS Configuration
+const allowedOrigins = [
+  "http://localhost:5173",
+  "http://localhost:5174",
+  "https://admin-lyart-two-97.vercel.app",
+];
 
 app.use(
   cors({
-    origin: [
-      "http://localhost:5173",
-      "http://localhost:5174",
-    ],
+    origin: function (origin, callback) {
+      // Allow requests without origin and approved frontend URLs
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(new Error("Not allowed by CORS"));
+      }
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+    credentials: true,
   })
 );
 
+// Middleware
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
+// Test Route
 app.get("/", (req, res) => {
   res.send("CoopFarm Backend is Running!");
 });
 
+// API Routes
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/banners", require("./routes/bannerRoutes"));
 app.use("/api/products", require("./routes/productRoutes"));
 app.use("/api/services", require("./routes/serviceRoutes"));
 app.use("/api/gallery", galleryRoutes);
+
+// Start Server
 const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
-  await connectDB();
+  try {
+    await connectDB();
 
-  app.listen(PORT, () => {
-    console.log(`Server running on port ${PORT}`);
-  });
+    app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Server startup failed:", error);
+    process.exit(1);
+  }
 };
 
 startServer();
