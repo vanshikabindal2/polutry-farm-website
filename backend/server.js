@@ -8,23 +8,35 @@ const galleryRoutes = require("./routes/galleryRoutes");
 
 const app = express();
 
-// Allowed Frontend and Admin URLs
-const allowedOrigins = [
+// Allowed Frontend and Admin URLs. Store origins without trailing slashes because
+// browsers send the Origin header in that form.
+const allowedOrigins = new Set([
   "http://localhost:5173",
   "http://localhost:5174",
+  "https://frontend-zdye.vercel.app",
+  "https://admin-lyart-two-97.vercel.app",
+]);
 
-  // Live Frontend
-  "https://frontend-zdye.vercel.app/",
+const isAllowedOrigin = (origin) => {
+  if (allowedOrigins.has(origin)) return true;
 
-  // Live Admin Panel
-  "https://admin-lyart-two-97.vercel.app/",
-];
+  try {
+    const { hostname, protocol } = new URL(origin);
+    return (
+      protocol === "https:" &&
+      hostname.startsWith("frontend-zdye-") &&
+      hostname.endsWith("-vanshikabindal2s-projects.vercel.app")
+    );
+  } catch {
+    return false;
+  }
+};
 
 // CORS Configuration
 app.use(
   cors({
     origin: function (origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      if (!origin || isAllowedOrigin(origin)) {
         callback(null, true);
       } else {
         callback(new Error("Not allowed by CORS"));
