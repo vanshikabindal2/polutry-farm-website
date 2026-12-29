@@ -8,25 +8,43 @@ const galleryRoutes = require("./routes/galleryRoutes");
 
 const app = express();
 
-// CORS Configuration
+// Allowed Frontend and Admin URLs
 const allowedOrigins = [
   "http://localhost:5173",
   "http://localhost:5174",
-  "https://admin-lyart-two-97.vercel.app",
+
+  // Live Frontend
+  "https://frontend-zdye.vercel.app/",
+
+  // Live Admin Panel
+  "https://admin-lyart-two-97.vercel.app/",
 ];
 
+// CORS Configuration
 app.use(
   cors({
     origin: function (origin, callback) {
-      // Allow requests without origin and approved frontend URLs
       if (!origin || allowedOrigins.includes(origin)) {
         callback(null, true);
       } else {
         callback(new Error("Not allowed by CORS"));
       }
     },
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+
+    methods: [
+      "GET",
+      "POST",
+      "PUT",
+      "PATCH",
+      "DELETE",
+      "OPTIONS",
+    ],
+
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+    ],
+
     credentials: true,
   })
 );
