@@ -1,0 +1,520 @@
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.manage-service {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px;
+  color: #1f2a23;
+}
+
+.manage-service *,
+.manage-service *::before,
+.manage-service *::after {
+  box-sizing: border-box;
+}
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.manage-service-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.manage-service-heading h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+}
+
+.manage-service-heading p {
+  margin: 0;
+  color: #6b756e;
+  line-height: 1.5;
+}
+
+.manage-service .add-service-btn {
+  color: #fff;
+  background: #263d2e;
+}
+
+/* =========================
+   SERVICE FORM
+========================= */
+
+.service-form {
+  width: 100%;
+  padding: 26px;
+  background: #fff;
+  border: 1px solid #e3e9e4;
+  border-radius: 14px;
+}
+
+.service-form h3,
+.service-list-heading h3 {
+  margin: 0 0 20px;
+  font-size: 19px;
+}
+
+/* Form Grid */
+
+.service-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.service-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.service-field.full {
+  grid-column: 1 / -1;
+}
+
+.service-field label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.service-field input,
+.service-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #d5ddd7;
+  border-radius: 8px;
+  outline: none;
+}
+
+.service-field input:focus,
+.service-field textarea:focus {
+  border-color: #28633e;
+  box-shadow: 0 0 0 3px rgba(40, 99, 62, 0.15);
+}
+
+.service-field textarea {
+  resize: vertical;
+}
+
+/* =========================
+   IMAGE UPLOAD
+========================= */
+
+.service-upload {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 14px;
+  background: #f7faf8;
+  border: 2px dashed #c5d5ca;
+  border-radius: 10px;
+}
+
+.service-upload img,
+.service-upload > span {
+  width: 130px;
+  height: 100px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.service-upload img {
+  object-fit: cover;
+}
+
+.service-upload > span {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-size: 12px;
+  color: #7b877f;
+  background: #eaf0ec;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.manage-service button {
+  padding: 11px 20px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.manage-service button:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+
+.manage-service button:focus-visible {
+  outline: 3px solid #8fbf9f;
+  outline-offset: 2px;
+}
+
+.manage-service button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.service-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.service-form-actions button {
+  color: #fff;
+  background: #28633e;
+}
+
+.service-upload .gallery-btn {
+  color: #28633e;
+  background: #fff;
+  border-color: #28633e;
+}
+
+.service-form-actions .cancel-btn {
+  color: #333;
+  background: #edf0ee;
+}
+
+/* =========================
+   SERVICE CARDS
+========================= */
+
+.service-list-heading {
+  margin: 28px 0 20px;
+}
+
+.service-admin-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.service-admin-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3e9e4;
+  border-radius: 14px;
+  transition: 0.3s ease;
+}
+
+.service-admin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+.service-admin-card > img {
+  display: block;
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #eee;
+}
+
+/* Card Information */
+
+.service-admin-info {
+  flex: 1;
+  padding: 18px;
+  min-width: 0;
+}
+
+.service-admin-info span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #28633e;
+}
+
+.service-admin-info h4 {
+  margin: 6px 0 10px;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.service-admin-info p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #6b756e;
+  overflow-wrap: anywhere;
+}
+
+/* Card Actions */
+
+.service-admin-actions {
+  display: flex;
+  gap: 10px;
+  padding: 0 18px 18px;
+}
+
+.service-admin-actions button {
+  flex: 1;
+  min-width: 0;
+}
+
+.manage-service .edit-service-btn {
+  color: #fff;
+  background: #263d2e;
+}
+
+.manage-service .delete-service-btn {
+  color: #c62828;
+  background: #ffeded;
+}
+
+/* Error */
+
+.service-error {
+  color: #c62828;
+  font-size: 14px;
+}
+
+/* =========================
+   POPUP OVERLAY
+========================= */
+
+.service-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.55);
+  overflow-y: auto;
+}
+
+.service-overlay .service-form {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Popup Heading */
+
+.service-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.manage-service .close-btn {
+  padding: 0 8px;
+  font-size: 26px;
+  background: none;
+  flex-shrink: 0;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .manage-service {
+    padding: 22px;
+  }
+
+  .service-admin-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .service-admin-card > img {
+    height: 180px;
+  }
+
+  .service-form {
+    padding: 22px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+  .manage-service {
+    padding: 18px 15px;
+  }
+
+  .manage-service-heading {
+    align-items: flex-start;
+  }
+
+  .manage-service-heading h2 {
+    font-size: 23px;
+  }
+
+  .manage-service-heading p {
+    font-size: 14px;
+  }
+
+  .manage-service .add-service-btn {
+    width: 100%;
+  }
+
+  .service-form {
+    padding: 18px;
+  }
+
+  .service-form-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .service-field.full {
+    grid-column: auto;
+  }
+
+  .service-admin-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .service-admin-card > img {
+    height: 150px;
+  }
+
+  .service-admin-info {
+    padding: 13px;
+  }
+
+  .service-admin-info h4 {
+    font-size: 16px;
+  }
+
+  .service-admin-info p {
+    font-size: 13px;
+  }
+
+  .service-admin-actions {
+    padding: 0 12px 13px;
+    gap: 7px;
+  }
+
+  .service-admin-actions button {
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+
+  .service-upload {
+    gap: 12px;
+  }
+
+  .service-overlay {
+    padding: 12px;
+  }
+
+  .service-overlay .service-form {
+    max-height: 88vh;
+    padding: 18px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .manage-service {
+    padding: 15px 12px;
+  }
+
+  .manage-service-heading h2 {
+    font-size: 21px;
+  }
+
+  .service-admin-list {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .service-admin-card > img {
+    height: 200px;
+  }
+
+  .service-admin-info {
+    padding: 16px;
+  }
+
+  .service-admin-info h4 {
+    font-size: 18px;
+  }
+
+  .service-admin-info p {
+    font-size: 14px;
+  }
+
+  .service-admin-actions {
+    padding: 0 16px 16px;
+    gap: 10px;
+  }
+
+  .service-admin-actions button {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .service-upload {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .service-upload img,
+  .service-upload > span {
+    width: 100%;
+    height: 170px;
+  }
+
+  .service-form-actions {
+    flex-direction: column;
+  }
+
+  .service-form-actions button {
+    width: 100%;
+  }
+
+  .service-overlay {
+    padding: 10px;
+  }
+
+  .service-overlay .service-form {
+    padding: 16px;
+    max-height: 88vh;
+  }
+
+  .service-form-heading h3 {
+    font-size: 18px;
+  }
+}

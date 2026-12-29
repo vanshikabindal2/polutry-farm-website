@@ -1,0 +1,482 @@
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.mb-page {
+  width: 100%;
+  min-height: 100%;
+  padding: 30px;
+  background: #f5f6f3;
+  color: #263c2c;
+  box-sizing: border-box;
+}
+
+.mb-page * {
+  box-sizing: border-box;
+}
+
+/* =========================
+   PAGE HEADING
+========================= */
+
+.mb-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.mb-heading h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.mb-heading p {
+  margin: 0;
+  color: #777;
+  line-height: 1.5;
+}
+
+.mb-page button {
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s ease;
+}
+
+/* Buttons */
+
+.mb-add-btn,
+.mb-edit-btn,
+.mb-save-btn {
+  border: none;
+  border-radius: 8px;
+  background: #263c2c;
+  color: white;
+  padding: 12px 18px;
+  font-weight: 600;
+}
+
+.mb-add-btn:hover,
+.mb-edit-btn:hover,
+.mb-save-btn:hover {
+  background: #3d5a43;
+}
+
+/* =========================
+   SUCCESS MESSAGE
+========================= */
+
+.mb-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  background: #e4f2e5;
+  color: #24532c;
+  padding: 13px 16px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.mb-message button {
+  border: none;
+  background: transparent;
+  font-size: 22px;
+  color: #24532c;
+  flex-shrink: 0;
+}
+
+/* =========================
+   PRODUCT COUNT
+========================= */
+
+.mb-count {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   CARD GRID
+========================= */
+
+.mb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.mb-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e1e5df;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.mb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+}
+
+/* Card Image */
+
+.mb-card-image {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #eee;
+}
+
+/* Card Information */
+
+.mb-card-info {
+  padding: 18px;
+}
+
+.mb-number {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-bottom: 12px;
+  border-radius: 5px;
+  background: #e7eee7;
+  color: #315b3a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mb-card-info small {
+  display: block;
+  color: #777;
+  margin-bottom: 8px;
+}
+
+.mb-card-info h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+  overflow-wrap: anywhere;
+}
+
+.mb-card-info p {
+  color: #666;
+  line-height: 1.6;
+  font-size: 14px;
+  min-height: 65px;
+  overflow-wrap: anywhere;
+}
+
+/* Card Buttons */
+
+.mb-card-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.mb-edit-btn,
+.mb-delete-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mb-delete-btn {
+  border: 1px solid #ffd5d5;
+  background: #fff0f0;
+  color: #d33434;
+}
+
+.mb-delete-btn:hover {
+  background: #d33434;
+  color: white;
+}
+
+/* =========================
+   FORM OVERLAY
+========================= */
+
+.mb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.6);
+  overflow-y: auto;
+}
+
+/* Form */
+
+.mb-form {
+  width: 100%;
+  max-width: 540px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  background: white;
+  border-radius: 13px;
+}
+
+/* Form Heading */
+
+.mb-form-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.mb-form-heading h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.mb-close {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #555;
+  flex-shrink: 0;
+}
+
+/* Form Fields */
+
+.mb-form label {
+  display: block;
+  margin: 14px 0 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mb-form input,
+.mb-form textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5d9d3;
+  border-radius: 7px;
+  font: inherit;
+  outline: none;
+}
+
+.mb-form input:focus,
+.mb-form textarea:focus {
+  border-color: #315b3a;
+  box-shadow: 0 0 0 2px rgba(49, 91, 58, 0.1);
+}
+
+.mb-form textarea {
+  resize: vertical;
+}
+
+/* Image Preview */
+
+.mb-preview-box {
+  margin-top: 15px;
+}
+
+.mb-preview-box p {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mb-preview-box img {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #eee;
+}
+
+/* Form Actions */
+
+.mb-form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.mb-save-btn,
+.mb-cancel-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.mb-cancel-btn {
+  border: none;
+  background: #e8e8e8;
+  color: #333;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .mb-page {
+    padding: 25px 20px;
+  }
+
+  .mb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mb-card-image {
+    height: 175px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .mb-page {
+    padding: 20px 15px;
+  }
+
+  .mb-heading {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .mb-heading h1 {
+    font-size: 24px;
+  }
+
+  .mb-heading p {
+    font-size: 14px;
+  }
+
+  .mb-add-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .mb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .mb-card-image {
+    height: 155px;
+  }
+
+  .mb-card-info {
+    padding: 14px;
+  }
+
+  .mb-card-info h3 {
+    font-size: 17px;
+  }
+
+  .mb-card-info p {
+    font-size: 13px;
+  }
+
+  .mb-card-buttons {
+    gap: 7px;
+  }
+
+  .mb-edit-btn,
+  .mb-delete-btn {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  .mb-form {
+    max-width: 500px;
+    padding: 20px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .mb-page {
+    padding: 16px 12px;
+  }
+
+  .mb-heading h1 {
+    font-size: 22px;
+  }
+
+  .mb-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mb-card-image {
+    height: 200px;
+  }
+
+  .mb-card-info {
+    padding: 16px;
+  }
+
+  .mb-card-info h3 {
+    font-size: 18px;
+  }
+
+  .mb-card-info p {
+    min-height: auto;
+    font-size: 14px;
+  }
+
+  .mb-card-buttons {
+    gap: 10px;
+  }
+
+  .mb-edit-btn,
+  .mb-delete-btn {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .mb-message {
+    padding: 11px;
+    font-size: 13px;
+  }
+
+  .mb-overlay {
+    padding: 10px;
+    align-items: center;
+  }
+
+  .mb-form {
+    max-height: 88vh;
+    padding: 17px;
+    border-radius: 10px;
+  }
+
+  .mb-form-heading h2 {
+    font-size: 20px;
+  }
+
+  .mb-form-actions {
+    gap: 8px;
+  }
+
+  .mb-save-btn,
+  .mb-cancel-btn {
+    padding: 11px 8px;
+    font-size: 14px;
+  }
+}

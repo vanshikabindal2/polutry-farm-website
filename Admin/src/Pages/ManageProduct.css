@@ -1,0 +1,552 @@
+
+/* =========================
+   MAIN PAGE
+========================= */
+
+.mp-page {
+  width: 100%;
+  min-height: 100%;
+  background: #f5f6f3;
+  color: #263c2c;
+}
+
+.mp-page * {
+  box-sizing: border-box;
+}
+
+.mp-container {
+  width: 100%;
+  max-width: 1250px;
+  margin: auto;
+  padding: 30px;
+}
+
+/* =========================
+   HEADING
+========================= */
+
+.mp-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.mp-heading h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+}
+
+.mp-heading p {
+  margin: 0;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+
+.mp-add-btn {
+  background: #263c2c;
+  color: white;
+  padding: 13px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+  white-space: nowrap;
+}
+
+.mp-add-btn:hover {
+  background: #3d5a43;
+  transform: translateY(-2px);
+}
+
+/* =========================
+   SUCCESS MESSAGE
+========================= */
+
+.mp-message {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background: #e4f2e5;
+  color: #24532c;
+  border: 1px solid #c5e2c8;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.mp-message button {
+  border: none;
+  background: transparent;
+  color: #24532c;
+  font-size: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* =========================
+   PRODUCT COUNT
+========================= */
+
+.mp-product-count {
+  margin-bottom: 20px;
+  color: #555;
+  font-size: 15px;
+}
+
+/* =========================
+   PRODUCT GRID
+========================= */
+
+.mp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+
+.mp-card {
+  min-width: 0;
+  background: white;
+  border: 1px solid #e2e5df;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s ease;
+}
+
+.mp-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* Product Image */
+
+.mp-image-wrapper {
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #eee;
+}
+
+.mp-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.3s ease;
+}
+
+.mp-card:hover .mp-image-wrapper img {
+  transform: scale(1.04);
+}
+
+/* Product Information */
+
+.mp-card-info {
+  padding: 18px;
+}
+
+.mp-card-info h3 {
+  font-size: 18px;
+  margin: 0 0 12px;
+  color: #263c2c;
+  min-height: 42px;
+  overflow-wrap: anywhere;
+}
+
+.mp-price {
+  display: inline-block;
+  color: #315b3a;
+  font-size: 15px;
+  margin-bottom: 10px;
+}
+
+.mp-card-info p {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 65px;
+  margin: 8px 0 16px;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   CARD ACTIONS
+========================= */
+
+.mp-page button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.mp-card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.mp-edit,
+.mp-delete {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.mp-edit {
+  background: #263c2c;
+  color: white;
+}
+
+.mp-edit:hover {
+  background: #3d5a43;
+}
+
+.mp-delete {
+  background: #fff0f0;
+  color: #d33434;
+  border: 1px solid #ffd5d5;
+}
+
+.mp-delete:hover {
+  background: #d33434;
+  color: white;
+}
+
+/* =========================
+   EMPTY PRODUCTS
+========================= */
+
+.mp-empty {
+  text-align: center;
+  background: white;
+  border-radius: 12px;
+  padding: 55px 20px;
+}
+
+.mp-empty p {
+  color: #777;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   MODAL OVERLAY
+========================= */
+
+.mp-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  padding: 15px;
+  overflow-y: auto;
+}
+
+/* =========================
+   PRODUCT FORM
+========================= */
+
+.mp-form {
+  background: white;
+  width: 100%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 25px;
+  border-radius: 13px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Heading */
+
+.mp-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.mp-form-heading h2 {
+  margin: 0;
+  color: #263c2c;
+  font-size: 23px;
+}
+
+.mp-close {
+  background: transparent;
+  border: none;
+  font-size: 28px;
+  color: #555;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Form Inputs */
+
+.mp-form label {
+  display: block;
+  margin: 14px 0 7px;
+  color: #333;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.mp-form input,
+.mp-form textarea {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d5d9d3;
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.mp-form input:focus,
+.mp-form textarea:focus {
+  border-color: #315b3a;
+  box-shadow: 0 0 0 2px rgba(49, 91, 58, 0.1);
+}
+
+.mp-form textarea {
+  resize: vertical;
+}
+
+/* Image Preview */
+
+.mp-preview-box {
+  margin-top: 15px;
+}
+
+.mp-preview-box p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+}
+
+.mp-preview {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: contain;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+/* Form Buttons */
+
+.mp-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.mp-save,
+.mp-cancel {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 7px;
+  font-size: 15px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.mp-save {
+  background: #263c2c;
+  color: white;
+}
+
+.mp-save:hover {
+  background: #3d5a43;
+}
+
+.mp-cancel {
+  background: #e8e8e8;
+  color: #333;
+}
+
+.mp-cancel:hover {
+  background: #d6d6d6;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 1024px) {
+  .mp-container {
+    padding: 25px 20px;
+  }
+
+  .mp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .mp-image-wrapper {
+    height: 180px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .mp-container {
+    padding: 20px 15px;
+  }
+
+  .mp-heading {
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .mp-heading h1 {
+    font-size: 24px;
+  }
+
+  .mp-heading p {
+    font-size: 14px;
+  }
+
+  .mp-add-btn {
+    width: 100%;
+    padding: 12px;
+  }
+
+  .mp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .mp-image-wrapper {
+    height: 155px;
+  }
+
+  .mp-card-info {
+    padding: 14px;
+  }
+
+  .mp-card-info h3 {
+    font-size: 16px;
+  }
+
+  .mp-card-info p {
+    font-size: 13px;
+  }
+
+  .mp-card-actions {
+    gap: 7px;
+  }
+
+  .mp-edit,
+  .mp-delete {
+    padding: 10px 6px;
+    font-size: 12px;
+  }
+
+  .mp-form {
+    max-width: 480px;
+    padding: 20px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+  .mp-container {
+    padding: 16px 12px;
+  }
+
+  .mp-heading h1 {
+    font-size: 22px;
+  }
+
+  .mp-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mp-image-wrapper {
+    height: 200px;
+  }
+
+  .mp-card-info {
+    padding: 16px;
+  }
+
+  .mp-card-info h3 {
+    font-size: 18px;
+  }
+
+  .mp-card-info p {
+    min-height: auto;
+    font-size: 14px;
+  }
+
+  .mp-card-actions {
+    gap: 10px;
+  }
+
+  .mp-edit,
+  .mp-delete {
+    padding: 11px;
+    font-size: 14px;
+  }
+
+  .mp-message {
+    padding: 11px;
+    font-size: 13px;
+  }
+
+  .mp-overlay {
+    padding: 10px;
+  }
+
+  .mp-form {
+    max-height: 88vh;
+    padding: 17px;
+    border-radius: 10px;
+  }
+
+  .mp-form-heading h2 {
+    font-size: 20px;
+  }
+
+  .mp-actions {
+    gap: 8px;
+  }
+
+  .mp-save,
+  .mp-cancel {
+    padding: 11px 8px;
+    font-size: 14px;
+  }
+}
