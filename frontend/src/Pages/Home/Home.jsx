@@ -141,8 +141,8 @@ import Gallery from "../Gallery/Gallery";
 
 const SIZE = "?auto=compress&cs=tinysrgb&w=1200";
 
-const API_URL = "http://localhost:5000/api";
-
+// const API_URL = "http://localhost:5000/api";
+const API_URL = "https://backend-psi-six-96.vercel.app/api";
 // Already added banners
 const defaultSlides = [
   {

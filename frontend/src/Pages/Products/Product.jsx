@@ -5,8 +5,8 @@ import "./Product.css";
 const heroBg =
   "https://images.unsplash.com/photo-1779817272773-0ad582159066?q=80&w=1331&auto=format&fit=crop";
 
-const API_URL = "http://localhost:5000/api";
-
+// const API_URL = "http://localhost:5000/api";
+ const API_URL = "https://backend-psi-six-96.vercel.app/api";
 const perks = [
   { icon: "✔", text: "High Quality Products" },
   { icon: "🤝", text: "Trusted & Reliable Farm" },

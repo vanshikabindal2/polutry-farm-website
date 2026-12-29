@@ -157,8 +157,8 @@ import "./OurService.css";
 import hen12 from "../../assets/hen12.jpeg";
 import hen16 from "../../assets/hen16.jpeg";
 
-const API_URL = "http://localhost:5000/api";
-
+// const API_URL = "http://localhost:5000/api";
+const API_URL = "https://backend-psi-six-96.vercel.app/api";
 const defaultServices = [
   {
     img: hen16,
